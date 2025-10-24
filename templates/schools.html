@@ -51,6 +51,7 @@
                 <th>{{ t('address') }}</th>
                 <th>{{ t('contact') }}</th>
                 <th>{{ t('email') }}</th>
+                <th>{{ t('actions') }}</th>
             </tr>
         </thead>
         <tbody>
@@ -61,6 +62,11 @@
                 <td>{{ school.address }}</td>
                 <td>{{ school.contact }}</td>
                 <td>{{ school.email }}</td>
+                <td>
+                    <form method="POST" action="{{ url_for('delete_school', school_id=school.id) }}" style="display:inline;" onsubmit="return confirm('Are you sure?');">
+                        <button type="submit" class="btn-delete">{{ t('delete') }}</button>
+                    </form>
+                </td>
             </tr>
             {% endfor %}
         </tbody>

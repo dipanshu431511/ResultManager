@@ -28,7 +28,16 @@ A comprehensive result management application for academic institutes where:
 - Username: `admin`
 - Password: `admin123`
 
-## Recent Changes
+## Recent Changes (Latest: October 24, 2025)
+- **Security Enhancements**: 
+  - Prevented privilege escalation (only admins can create admin accounts)
+  - Protected init_db endpoint with authentication
+  - Added server-side self-deletion prevention
+  - Added cross-school authorization checks for teachers
+- **Full CRUD Operations**:
+  - Delete functionality for schools, users, and results
+  - Comprehensive authorization checks
+  - Confirmation dialogs for destructive operations
 - Initial setup with complete CRUD functionality
 - Multi-language translation system implemented
 - Beautiful gradient UI design

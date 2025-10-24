@@ -20,6 +20,9 @@
                 <th>{{ t('percentage') }}</th>
                 <th>{{ t('grade') }}</th>
                 <th>{{ t('remarks') }}</th>
+                {% if current_user.role in ['admin', 'teacher'] %}
+                <th>{{ t('actions') }}</th>
+                {% endif %}
             </tr>
         </thead>
         <tbody>
@@ -35,6 +38,13 @@
                 <td>{{ "%.2f"|format((result.marks_obtained / result.total_marks) * 100) }}%</td>
                 <td>{{ result.grade or '-' }}</td>
                 <td>{{ result.remarks or '-' }}</td>
+                {% if current_user.role in ['admin', 'teacher'] %}
+                <td>
+                    <form method="POST" action="{{ url_for('delete_result', result_id=result.id) }}" style="display:inline;" onsubmit="return confirm('Are you sure?');">
+                        <button type="submit" class="btn-delete">{{ t('delete') }}</button>
+                    </form>
+                </td>
+                {% endif %}
             </tr>
             {% endfor %}
         </tbody>

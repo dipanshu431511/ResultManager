@@ -329,6 +329,17 @@ def users():
         roll_number = request.form.get('roll_number')
         class_name = request.form.get('class_name')
         
+        if role == 'admin' and current_user.role != 'admin':
+            flash('Only admins can create admin accounts', 'error')
+            return redirect(url_for('users'))
+        
+        if current_user.role == 'teacher' and role not in ['student', 'teacher']:
+            flash('Teachers can only create student or teacher accounts', 'error')
+            return redirect(url_for('users'))
+        
+        if current_user.role == 'teacher':
+            school_id = str(current_user.school_id)
+        
         user = User(username=username, email=email, full_name=full_name, role=role, 
                    school_id=school_id if school_id else None,
                    roll_number=roll_number, class_name=class_name)
@@ -374,6 +385,10 @@ def upload_result():
             flash('Student not found', 'error')
             return redirect(url_for('upload_result'))
         
+        if current_user.role == 'teacher' and student.school_id != current_user.school_id:
+            flash('You can only upload results for students from your school', 'error')
+            return redirect(url_for('upload_result'))
+        
         result = Result(
             student_id=student.id,
             school_id=student.school_id,
@@ -414,24 +429,76 @@ def view_results():
     
     return render_template('view_results.html', results=results)
 
+@app.route('/delete_school/<int:school_id>', methods=['POST'])
+@login_required
+def delete_school(school_id):
+    if current_user.role != 'admin':
+        flash('Access denied', 'error')
+        return redirect(url_for('dashboard'))
+    
+    from models import School
+    school = School.query.get_or_404(school_id)
+    db.session.delete(school)
+    db.session.commit()
+    flash('School deleted successfully', 'success')
+    return redirect(url_for('schools'))
+
+@app.route('/delete_user/<int:user_id>', methods=['POST'])
+@login_required
+def delete_user(user_id):
+    if current_user.role not in ['admin', 'teacher']:
+        flash('Access denied', 'error')
+        return redirect(url_for('dashboard'))
+    
+    if user_id == current_user.id:
+        flash('You cannot delete your own account', 'error')
+        return redirect(url_for('users'))
+    
+    from models import User
+    user = User.query.get_or_404(user_id)
+    
+    if user.role == 'admin' and current_user.role != 'admin':
+        flash('Only admins can delete admin users', 'error')
+        return redirect(url_for('users'))
+    
+    if current_user.role == 'teacher' and user.school_id != current_user.school_id:
+        flash('Access denied', 'error')
+        return redirect(url_for('users'))
+    
+    db.session.delete(user)
+    db.session.commit()
+    flash('User deleted successfully', 'success')
+    return redirect(url_for('users'))
+
+@app.route('/delete_result/<int:result_id>', methods=['POST'])
+@login_required
+def delete_result(result_id):
+    if current_user.role not in ['admin', 'teacher']:
+        flash('Access denied', 'error')
+        return redirect(url_for('dashboard'))
+    
+    from models import Result
+    result = Result.query.get_or_404(result_id)
+    
+    if current_user.role == 'teacher' and result.school_id != current_user.school_id:
+        flash('Access denied', 'error')
+        return redirect(url_for('view_results'))
+    
+    db.session.delete(result)
+    db.session.commit()
+    flash('Result deleted successfully', 'success')
+    return redirect(url_for('view_results'))
+
 @app.route('/init_db')
+@login_required
 def init_db():
+    if current_user.role != 'admin':
+        flash('Access denied', 'error')
+        return redirect(url_for('dashboard'))
+    
     import models
     db.create_all()
     
-    from models import User, School
-    
-    if not User.query.filter_by(username='admin').first():
-        admin = User(
-            username='admin',
-            email='admin@result.com',
-            full_name='System Administrator',
-            role='admin'
-        )
-        admin.set_password('admin123')
-        db.session.add(admin)
-        db.session.commit()
-        
     return jsonify({'message': 'Database initialized successfully!'})
 
 if __name__ == '__main__':
