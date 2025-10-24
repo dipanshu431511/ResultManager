@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h1>{{ t('upload_result') }}</h1>
+</div>
+
+<div class="form-card">
+    <form method="POST" action="{{ url_for('upload_result') }}">
+        <div class="form-row">
+            <div class="form-group">
+                <label>{{ t('student') }} Username:</label>
+                <input type="text" name="student_username" list="students-list" required>
+                <datalist id="students-list">
+                    {% for student in students %}
+                    <option value="{{ student.username }}">{{ student.full_name }}</option>
+                    {% endfor %}
+                </datalist>
+            </div>
+            
+            <div class="form-group">
+                <label>{{ t('exam_name') }}:</label>
+                <input type="text" name="exam_name" required placeholder="e.g., Half Yearly 2024">
+            </div>
+        </div>
+        
+        <div class="form-row">
+            <div class="form-group">
+                <label>{{ t('class') }}:</label>
+                <input type="text" name="class_name" required placeholder="e.g., 10th A">
+            </div>
+            
+            <div class="form-group">
+                <label>{{ t('roll_number') }}:</label>
+                <input type="text" name="roll_number" required>
+            </div>
+        </div>
+        
+        <div class="form-row">
+            <div class="form-group">
+                <label>{{ t('subject') }}:</label>
+                <input type="text" name="subject" required placeholder="e.g., Mathematics">
+            </div>
+            
+            <div class="form-group">
+                <label>{{ t('exam_date') }}:</label>
+                <input type="date" name="exam_date">
+            </div>
+        </div>
+        
+        <div class="form-row">
+            <div class="form-group">
+                <label>{{ t('marks_obtained') }}:</label>
+                <input type="number" name="marks_obtained" required min="0">
+            </div>
+            
+            <div class="form-group">
+                <label>{{ t('total_marks') }}:</label>
+                <input type="number" name="total_marks" required min="0">
+            </div>
+        </div>
+        
+        <div class="form-row">
+            <div class="form-group">
+                <label>{{ t('grade') }}:</label>
+                <input type="text" name="grade" placeholder="e.g., A+, B, C">
+            </div>
+            
+            <div class="form-group">
+                <label>{{ t('remarks') }}:</label>
+                <input type="text" name="remarks" placeholder="Optional">
+            </div>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">{{ t('submit') }}</button>
+    </form>
+</div>
+{% endblock %}

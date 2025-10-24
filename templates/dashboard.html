@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard">
+    <h1>{{ t('welcome') }}, {{ current_user.full_name }}!</h1>
+    <p class="user-role">{{ t('role') }}: {{ t(current_user.role) }}</p>
+    
+    <div class="stats-container">
+        {% if current_user.role == 'admin' %}
+        <div class="stat-card">
+            <h3>{{ stats.schools }}</h3>
+            <p>{{ t('schools') }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>{{ stats.users }}</h3>
+            <p>{{ t('users') }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>{{ stats.results }}</h3>
+            <p>{{ t('results') }}</p>
+        </div>
+        {% elif current_user.role == 'teacher' %}
+        <div class="stat-card">
+            <h3>{{ stats.students }}</h3>
+            <p>{{ t('student') }}s</p>
+        </div>
+        <div class="stat-card">
+            <h3>{{ stats.results }}</h3>
+            <p>{{ t('results') }}</p>
+        </div>
+        {% elif current_user.role == 'student' %}
+        <div class="stat-card">
+            <h3>{{ stats.my_results }}</h3>
+            <p>{{ t('my_results') }}</p>
+        </div>
+        {% endif %}
+    </div>
+    
+    <div class="quick-actions">
+        <h2>Quick Actions</h2>
+        {% if current_user.role == 'admin' %}
+        <a href="{{ url_for('schools') }}" class="action-btn">{{ t('manage_schools') }}</a>
+        <a href="{{ url_for('users') }}" class="action-btn">{{ t('manage_users') }}</a>
+        <a href="{{ url_for('upload_result') }}" class="action-btn">{{ t('upload_result') }}</a>
+        {% elif current_user.role == 'teacher' %}
+        <a href="{{ url_for('users') }}" class="action-btn">{{ t('manage_users') }}</a>
+        <a href="{{ url_for('upload_result') }}" class="action-btn">{{ t('upload_result') }}</a>
+        <a href="{{ url_for('view_results') }}" class="action-btn">{{ t('view_results') }}</a>
+        {% elif current_user.role == 'student' %}
+        <a href="{{ url_for('view_results') }}" class="action-btn">{{ t('view_results') }}</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

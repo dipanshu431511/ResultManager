@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h1>{{ t('view_results') }}</h1>
+</div>
+
+<div class="table-container">
+    {% if results %}
+    <table>
+        <thead>
+            <tr>
+                <th>{{ t('exam_name') }}</th>
+                <th>{{ t('student') }}</th>
+                <th>{{ t('class') }}</th>
+                <th>{{ t('roll_number') }}</th>
+                <th>{{ t('subject') }}</th>
+                <th>{{ t('marks_obtained') }}</th>
+                <th>{{ t('total_marks') }}</th>
+                <th>{{ t('percentage') }}</th>
+                <th>{{ t('grade') }}</th>
+                <th>{{ t('remarks') }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for result in results %}
+            <tr>
+                <td>{{ result.exam_name }}</td>
+                <td>{{ result.student.full_name }}</td>
+                <td>{{ result.class_name }}</td>
+                <td>{{ result.roll_number }}</td>
+                <td>{{ result.subject }}</td>
+                <td>{{ result.marks_obtained }}</td>
+                <td>{{ result.total_marks }}</td>
+                <td>{{ "%.2f"|format((result.marks_obtained / result.total_marks) * 100) }}%</td>
+                <td>{{ result.grade or '-' }}</td>
+                <td>{{ result.remarks or '-' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="no-data">
+        <p>No results found.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h1>{{ t('manage_users') }}</h1>
+</div>
+
+<div class="form-card">
+    <h2>{{ t('add_user') }}</h2>
+    <form method="POST" action="{{ url_for('users') }}">
+        <div class="form-row">
+            <div class="form-group">
+                <label>{{ t('username') }}:</label>
+                <input type="text" name="username" required>
+            </div>
+            
+            <div class="form-group">
+                <label>{{ t('email') }}:</label>
+                <input type="email" name="email" required>
+            </div>
+        </div>
+        
+        <div class="form-row">
+            <div class="form-group">
+                <label>{{ t('password') }}:</label>
+                <input type="password" name="password" required>
+            </div>
+            
+            <div class="form-group">
+                <label>{{ t('full_name') }}:</label>
+                <input type="text" name="full_name" required>
+            </div>
+        </div>
+        
+        <div class="form-row">
+            <div class="form-group">
+                <label>{{ t('role') }}:</label>
+                <select name="role" required>
+                    <option value="student">{{ t('student') }}</option>
+                    <option value="teacher">{{ t('teacher') }}</option>
+                    {% if current_user.role == 'admin' %}
+                    <option value="admin">{{ t('admin') }}</option>
+                    {% endif %}
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>{{ t('school_name') }}:</label>
+                <select name="school_id">
+                    <option value="">Select School</option>
+                    {% for school in schools %}
+                    <option value="{{ school.id }}">{{ school.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+        
+        <div class="form-row">
+            <div class="form-group">
+                <label>{{ t('class') }}:</label>
+                <input type="text" name="class_name" placeholder="e.g., 10th A">
+            </div>
+            
+            <div class="form-group">
+                <label>{{ t('roll_number') }}:</label>
+                <input type="text" name="roll_number">
+            </div>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">{{ t('submit') }}</button>
+    </form>
+</div>
+
+<div class="table-container">
+    <h2>{{ t('users') }}</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>{{ t('username') }}</th>
+                <th>{{ t('full_name') }}</th>
+                <th>{{ t('role') }}</th>
+                <th>{{ t('class') }}</th>
+                <th>{{ t('roll_number') }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td>{{ user.username }}</td>
+                <td>{{ user.full_name }}</td>
+                <td>{{ t(user.role) }}</td>
+                <td>{{ user.class_name or '-' }}</td>
+                <td>{{ user.roll_number or '-' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h1>{{ t('manage_schools') }}</h1>
+</div>
+
+<div class="form-card">
+    <h2>{{ t('add_school') }}</h2>
+    <form method="POST" action="{{ url_for('schools') }}">
+        <div class="form-row">
+            <div class="form-group">
+                <label>{{ t('school_name') }}:</label>
+                <input type="text" name="name" required>
+            </div>
+            
+            <div class="form-group">
+                <label>{{ t('school_code') }}:</label>
+                <input type="text" name="code" required>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label>{{ t('address') }}:</label>
+            <textarea name="address" rows="3"></textarea>
+        </div>
+        
+        <div class="form-row">
+            <div class="form-group">
+                <label>{{ t('contact') }}:</label>
+                <input type="text" name="contact">
+            </div>
+            
+            <div class="form-group">
+                <label>{{ t('email') }}:</label>
+                <input type="email" name="email">
+            </div>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">{{ t('submit') }}</button>
+    </form>
+</div>
+
+<div class="table-container">
+    <h2>{{ t('schools') }}</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>{{ t('school_code') }}</th>
+                <th>{{ t('school_name') }}</th>
+                <th>{{ t('address') }}</th>
+                <th>{{ t('contact') }}</th>
+                <th>{{ t('email') }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for school in schools %}
+            <tr>
+                <td>{{ school.code }}</td>
+                <td>{{ school.name }}</td>
+                <td>{{ school.address }}</td>
+                <td>{{ school.contact }}</td>
+                <td>{{ school.email }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
